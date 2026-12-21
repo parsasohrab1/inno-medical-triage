@@ -1,6 +1,7 @@
 """Decision-support ESI-style triage level suggestion, ED arrival forecast and waiting alerts.
 
-Lab prototype on SYNTHETIC data only (TRL 4). A suggestion for the triage nurse; never an autonomous decision.
+Explainable rule workflow for triage nurses; not an autonomous clinical decision. Maturity level 5 evaluation uses
+public NHAMCS/MIMIC-IV-ED demo data via `python -m inno_medical_triage pipeline`.
 Wait-time limits below are illustrative placeholders to be set by the clinical governance team.
 """
 import numpy as np

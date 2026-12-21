@@ -1,0 +1,93 @@
+{
+  "package": "inno_medical_triage",
+  "maturity_level": 5,
+  "generated_at_utc": "2026-12-21T12:03:23Z",
+  "data": {
+    "primary": {
+      "name": "CDC/NCHS NHAMCS Emergency Department public-use files",
+      "years": [
+        2019,
+        2021
+      ],
+      "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/dataset_documentation/nhamcs/stata/",
+      "licence": "U.S. Government public use (NHAMCS)",
+      "reference_label": "IMMEDR immediacy rating 1\u20135 (proxy for ESI-style acuity; not nurse ESI)",
+      "weight": "PATWT visit weight",
+      "limits": "No SpO\u2082 or GCS in NHAMCS ED file; SpO\u2082 imputed 98, GCS 15, pain 5; chief complaint mapped from RFV13D."
+    },
+    "secondary": {
+      "name": "MIMIC-IV-ED demo 2.2 (PhysioNet)",
+      "url": "https://physionet.org/content/mimic-iv-ed-demo/2.2/",
+      "licence": "PhysioNet Credentialed Health Data License 1.5.0 (demo subset)",
+      "reference_label": "ED nurse triage acuity field (1\u20135)",
+      "n_visits": 207
+    }
+  },
+  "split": {
+    "method": "chronological 80/20 on pooled visits with complete vitals",
+    "train_n": 19272,
+    "test_n": 4818
+  },
+  "nhamcs_test_baselines": [
+    {
+      "within_one_level": 0.7576594018355635,
+      "exact_agreement": 0.40325765090877136,
+      "undertriage_rate": 0.3799774619901483,
+      "n": 4818,
+      "model": "Smart-Triage rules"
+    },
+    {
+      "within_one_level": 0.8786644905505053,
+      "exact_agreement": 0.46750626810055457,
+      "undertriage_rate": 1.0,
+      "n": 4818,
+      "model": "Majority acuity (train)"
+    },
+    {
+      "within_one_level": 0.8293745657143994,
+      "exact_agreement": 0.4653541326451588,
+      "undertriage_rate": 0.7689384489275953,
+      "n": 4818,
+      "model": "Vitals threshold heuristic"
+    },
+    {
+      "within_one_level": 0.8951003659762119,
+      "exact_agreement": 0.5333234442495829,
+      "undertriage_rate": 0.9997032114752646,
+      "n": 4818,
+      "model": "Logistic regression (vitals)"
+    }
+  ],
+  "nhamcs_test_smart_triage": {
+    "within_one_level": 0.7576594018355635,
+    "exact_agreement": 0.40325765090877136,
+    "undertriage_rate": 0.3799774619901483,
+    "n": 4818,
+    "model": "Smart-Triage rules"
+  },
+  "nhamcs_test_bootstrap_ci": {
+    "within_one_level": {
+      "point": 0.7570860916992374,
+      "ci95_low": 0.7415079770620822,
+      "ci95_high": 0.7725917771527784
+    },
+    "undertriage_rate": {
+      "point": 0.3797706272233637,
+      "ci95_low": 0.3388042665491158,
+      "ci95_high": 0.4187592836838747
+    }
+  },
+  "arrival_forecast": {
+    "arrival_forecast_mae_model": 2.543713989536046,
+    "arrival_forecast_mae_baseline": 3.0050505050505047,
+    "arrival_forecast_gain": 0.1535203866753998,
+    "n_forecast_slices": 462
+  },
+  "mimic_ed_demo": {
+    "within_one_level": 0.9516908212560389,
+    "exact_agreement": 0.40579710144927544,
+    "undertriage_rate": 0.6695652173913043,
+    "n": 207
+  },
+  "reproduce": "PYTHONPATH=src python -m inno_medical_triage pipeline"
+}
